@@ -568,8 +568,6 @@ export const products = [
       ]
     }
   },
-
-  // FINANCING
   {
     id: 17,
     name: 'NuSa UMKM iB',
@@ -1175,6 +1173,49 @@ export const products = [
   },
   {
     id: 35,
+    name: 'NuSa TABUNGAN VALAS iB',
+    category: 'PENDANAAN',
+    description: '',
+    icon: '💳',
+    price: '',
+    features: [],
+    additional: [],
+    detailedInfo: {
+      title: 'NuSa TABUNGAN VALAS iB',
+      description: 'NuSa TABUNGAN VALAS iB atau Tabungan Valas dengan akad Wadiah Yad Dhamanah adalah simpanan valuta asing yang dititipkan nasabah kepada bank, di mana bank menjaga dan boleh memanfaatkan dana tanpa kewajiban memberi imbal hasil, namun dapat memberikan bonus secara sukarela. Tabungan ini digunakan untuk menyimpan dana dalam mata uang asing, mempermudah transaksi internasional, menerima atau mengirim uang dari luar negeri, serta menjaga nilai dana dari perubahan kurs rupiah. Produk ini dapat dibuka di bank syariah melalui kantor cabang maupun layanan digital, dan nasabah dapat menabung serta menarik dana kapan saja sesuai ketentuan bank.',
+      requirements: [
+        'Untuk WNI: Berusia minimal 18 tahun atau sudah menikah.',
+        'Untuk WNI: Mengisi formulir pembukaan rekening Tabungan Asing Syariah-i.',
+        'Untuk WNI: Menyerahkan fotokopi KTP dan NPWP (jika ada).',
+        'Untuk WNI: Menyetorkan dana awal USD 300 atau setara Rp 4.800.000.',
+        'Untuk WNI: Menyetujui prinsip dan ketentuan akad syariah yang berlaku.',
+        'Untuk WNA: Berusia minimal 18 tahun.',
+        'Untuk WNA: Mengisi formulir pembukaan rekening Tabungan Asing.',
+        'Untuk WNA: Menyerahkan Paspor dan Kartu Izin Tinggal (KITAS/KITAP) yang masih berlaku.',
+        'Untuk WNA: Menyetorkan dana awal USD 300 atau setara Rp 4.800.000.',
+        'Untuk WNA: Menyetujui prinsip dan ketentuan akad syariah.'
+      ],
+      features: [
+        'Mata uang tersedia: USD, GBP, EUR, SGD, AUD.',
+        'Setoran awal minimum: Rp 4.800.000 (setara USD 300).',
+        'Saldo minimum: Rp 3.200.000 (setara USD 200).',
+        'Akad syariah: Wadiah Yad Dhamanah.',
+        'Imbalan (hibah) dapat diberikan secara sukarela oleh bank.',
+        'Akses transaksi melalui Online Banking, Mobile Banking, dan Kantor Cabang.',
+        'Kartu Debit Global yang dapat digunakan untuk transaksi internasional.',
+        'Kepatuhan syariah disertifikasi oleh Dewan Pengawas Syariah.'
+      ],
+      costs: [
+        'Administrasi bulanan gratis jika saldo ≥ USD 200.',
+        'Biaya saldo di bawah minimum: USD 2 per bulan (jika saldo < USD 200).',
+        'Biaya penutupan rekening: USD 5.',
+        'Transfer antar negara mengikuti biaya bank koresponden (sekitar USD 10–15).',
+        'Tarik tunai di ATM luar negeri gratis di jaringan Bank Nusantara Syariah dan mitra global.'
+      ]
+    }
+  },
+  {
+    id: 36,
     name: 'NuSa CREDIT iB',
     category: 'JASA & LAYANAN',
     description: '',
@@ -1205,7 +1246,7 @@ export const products = [
     }
   },
   {
-    id: 36,
+    id: 37,
     name: 'NuSa SAFE iB',
     category: 'JASA & LAYANAN',
     description: '',

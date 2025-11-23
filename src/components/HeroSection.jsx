@@ -22,19 +22,21 @@ const HeroSection = ({
 
   useEffect(() => {
     let index = 0;
-    const speed = 60; // ms per character
-    const pause = 2000; // jeda setelah selesai mengetik sebelum mengulang
+    const speed = 70; // ms per character (sedikit lebih lambat agar terasa natural)
+    const pauseWhenFull = 3500; // jeda lebih lama ketika teks sudah penuh
+    const pauseBeforeRestart = 800; // jeda singkat sebelum mulai ulang dari awal
     let timeoutId;
 
     const type = () => {
       if (index <= fullTitle.length) {
         setTypedTitle(fullTitle.slice(0, index));
         index += 1;
-        timeoutId = setTimeout(type, speed);
+        const isFull = index > fullTitle.length;
+        timeoutId = setTimeout(type, isFull ? pauseWhenFull : speed);
       } else {
-        // setelah selesai, reset dan tunggu sebentar sebelum mulai lagi
+        // setelah selesai penuh dan jeda, reset dan tunggu sebentar sebelum mulai lagi
         index = 0;
-        timeoutId = setTimeout(type, pause);
+        timeoutId = setTimeout(type, pauseBeforeRestart);
       }
     };
 
@@ -298,6 +300,21 @@ const HeroSection = ({
           @keyframes float {
             0%, 100% { transform: perspective(1000px) rotateY(-15deg) rotateX(5deg) translateY(0px); }
             50% { transform: perspective(1000px) rotateY(-15deg) rotateX(5deg) translateY(-10px); }
+          }
+
+          /* Kursor berkedip untuk efek mengetik */
+          .typing-cursor {
+            display: inline-block;
+            margin-left: 4px;
+            width: 2px;
+            height: 1.2em;
+            background-color: #87CEEB;
+            animation: blinkCursor 0.9s steps(1) infinite;
+          }
+
+          @keyframes blinkCursor {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
           }
 
           /* Layout dasar: mobile dulu (kolom, kartu di bawah judul) */

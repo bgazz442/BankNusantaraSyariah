@@ -88,6 +88,13 @@ const DifferenceBankSyariah = () => {
                 <Link to="/knowledge-bank-syariah" className="nusa-cta" style={{textDecoration: 'none', display: 'inline-block', marginTop: '1rem'}}>
                   Kembali ke Pengetahuan Bank Syariah
                 </Link>
+                <Link
+                  to="/difference-bunga-bagi-hasil"
+                  className="nusa-hero-secondary"
+                  style={{ textDecoration: 'none', display: 'inline-block', marginTop: '0.75rem' }}
+                >
+                  Lanjut ke Perbedaan Bunga dan Bagi Hasil
+                </Link>
               </div>
             </div>
           </div>

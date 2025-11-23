@@ -95,6 +95,13 @@
     background-color: #ca8a04; /* hover:bg-yellow-600 */
 }
 
+/* Desktop: sedikit turunkan posisi tombol More agar sejajar dengan nav-link lain */
+@media (min-width: 769px) {
+	.nav-menu .dropdown .more-button {
+		margin-top: 4px; /* diturunkan sedikit lagi dari sebelumnya */
+	}
+}
+
 /* Desktop: ketika More terbuka, navbar melebar supaya terasa mengikuti popup */
 @media (min-width: 769px) {
     .nav-container.more-open {
@@ -113,7 +120,7 @@
 .dropdown-menu {
     /* Desktop default: panel lebih kecil, slide-in + fade dari KANAN dekat atas */
     position: fixed;
-    top: 82px; /* sedikit di bawah navbar, tapi terpisah */
+    top: 90px; /* sedikit lebih jauh dari navbar agar tidak menempel langsung */
     right: 18px;
     left: auto;
     max-height: 60vh; /* tidak terlalu tinggi, tetap bisa scroll isi */
@@ -305,18 +312,19 @@
 	}
 	.nav-menu .nav-link:hover { transform: none; background-color: #f8f5e6; color: #d97706; }
 
-	/* dropdown More: popup muncul di bawah tombol More, lebar mengikuti panel kanan */
+	/* dropdown More di MOBILE: popup hanya muncul setelah klik More */
 	.dropdown {
-		position: relative;
+		position: relative; /* parent untuk dropdown-menu di mobile */
 	}
 	.dropdown-menu {
 		position: absolute;
 		top: 100%; /* tepat di bawah tombol More */
-		left: 180px;   /* geser sedikit dari tepi kiri panel */
-		right: 20px;  /* dan dari tepi kanan supaya simetris */
-		margin-top: 8px; /* jarak kecil dari tombol, tidak nempel navbar */
-		width: 100%;
-		max-height: 60vh;
+		left: auto;   /* posisi horizontal dikontrol dari kanan */
+		right: 0;     /* tempel ke sisi kanan panel nav-menu, sejajar popup titik 3 */
+		margin-top: 6px; /* jarak kecil dari tombol, tidak nempel navbar */
+		width: 170px; /* lebar popup mobile, mirip titik 3 tapi sedikit lebih ramping */
+		max-width: 140vw;
+		max-height: 90vh;
 		background: #ffffff;
 		box-shadow: 0 10px 30px rgba(0,0,0,0.16);
 		border-radius: 10px;
@@ -335,10 +343,17 @@
 		visibility: visible;
 		transform: translateY(0);
 	}
-	.dropdown-menu li { margin: 0; border-bottom: 1px solid rgba(0,0,0,0.06); border-radius: 0; background: transparent; }
-	.dropdown-menu a { padding: 10px 12px; background: transparent; display: block; }
-
-	/* ketika dropdown More terbuka di mobile, item lain tetap ada, hanya panel More muncul sebagai pop up terpisah di bawah navbar */
+	.dropdown-menu li {
+		margin: 0;
+		border-bottom: 1px solid rgba(0,0,0,0.06);
+		border-radius: 0;
+		background: transparent;
+	}
+	.dropdown-menu a {
+		padding: 10px 12px;
+		background: transparent;
+		display: block;
+	}
 
 	.nav-logo-img { height: 32px; }
 	.nav-logo-text { font-size: 1rem; }
@@ -358,7 +373,7 @@
 		max-height: calc(100vh - 52px);
 		margin: 0 auto;
 	}
-	/* khusus hp kecil: cukup ikuti aturan dropdown-menu di atas (absolute di bawah tombol More) */
+	/* khusus hp kecil: ikuti aturan dropdown-menu di atas (absolute di bawah tombol More) */
 	.nav-logo-img { height: 28px; }
 	.nav-logo-text { font-size: 0.9rem; }
 
@@ -380,40 +395,8 @@
 	.nav-menu .more-button { display: block; width: 100%; padding: 9px 10px; border-radius: 8px; font-size: 0.95rem; color: #fff; background-color: #eab308; text-align: left; }
 	.nav-menu .nav-link { padding: 9px 10px; font-size: 0.95rem; }
 
-	.dropdown-menu { position: static; opacity: 0; visibility: hidden; max-height: 0; overflow: hidden; padding: 0; transition: max-height 0.24s ease, opacity 0.16s ease; }
-	.dropdown:focus-within .dropdown-menu,
-	.dropdown.open .dropdown-menu,
-	.nav-menu.active .dropdown .dropdown-menu {
-		opacity: 1;
-		visibility: visible;
-		max-height: 360px;
-		padding: 0.2rem 0;
-		overflow: auto;
-		background: white;
-	}
-
-	.nav-menu:has(.dropdown.open) > :not(.dropdown),
-	.nav-menu:has(.dropdown.open) .dropdown:not(.open) { display: none !important; }
-
-	.nav-menu .dropdown.open .dropdown-menu,
-	.dropdown.open .dropdown-menu {
-		position: fixed;
-		left: 50%;
-		transform: translateX(-50%);
-		top: calc(52px + 6px);
-		width: calc(100% - 24px);
-		max-width: 380px;
-		background: linear-gradient(135deg,#ffffff 0%,#f9fafb 100%);
-		box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-		border-radius: 10px;
-		opacity: 1;
-		visibility: visible;
-		max-height: 55vh;
-		overflow: auto;
-		padding: 6px 0;
-		margin: 0;
-		z-index: 1003;
-	}
+	/* di hp kecil: tidak ada override tambahan untuk .dropdown-menu,
+	   sehingga tetap absolute di bawah tombol More dan hanya muncul saat .dropdown.open */
 }
 
 /* Tombol More tetap tampil normal di mobile, dropdown-nya hanya muncul saat isDropdownOpen true */

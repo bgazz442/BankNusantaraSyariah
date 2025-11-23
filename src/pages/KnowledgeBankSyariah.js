@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './KnowledgeBankSyariah.css';
 
 const KnowledgeBankSyariah = () => {
@@ -52,6 +53,25 @@ const KnowledgeBankSyariah = () => {
                 <div className="nusa-advantage-icon">🎯</div>
                 <h3>Tujuan Bank Syariah</h3>
                 <p>Perbankan Syariah bertujuan menunjang pelaksanaan pembangunan nasional dalam rangka meningkatkan keadilan, kebersamaan, dan pemerataan kesejahteraan rakyat.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Navigasi ke halaman berikutnya - diletakkan setelah area Hubungi Kami di hero */}
+        <section className="nusa-advantages-section">
+          <div className="nusa-section-container">
+            <div className="nusa-advantages-grid">
+              <div className="nusa-advantage-card">
+                <div className="nusa-advantage-icon">➡️</div>
+                <h3>Halaman Selanjutnya</h3>
+                <Link
+                  to="/difference-bank-syariah"
+                  className="nusa-cta"
+                  style={{ textDecoration: 'none', display: 'inline-block', marginTop: '1rem' }}
+                >
+                  Lanjut ke Perbedaan Bank Syariah dan Bank Konvensional
+                </Link>
               </div>
             </div>
           </div>

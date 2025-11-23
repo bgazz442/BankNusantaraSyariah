@@ -8,6 +8,21 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleDropdown = () => {
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+
+    if (isMobile) {
+      // Di mobile: ketika menu utama sedang terbuka, biarkan dropdown tetap terbuka
+      // sehingga user tidak perlu bolak-balik mengetuk tombol More.
+      setIsDropdownOpen(prev => {
+        // Jika menu belum dibuka, izinkan toggle normal agar pengguna tetap bisa
+        // membuka/tutup secara eksplisit.
+        if (!isMenuOpen) return !prev;
+        // Jika menu sudah terbuka, paksa tetap true.
+        return true;
+      });
+      return;
+    }
+
     setIsDropdownOpen(!isDropdownOpen);
   };
 
@@ -16,7 +31,15 @@ const Header = () => {
   };
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    const next = !isMenuOpen;
+    setIsMenuOpen(next);
+
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+    if (isMobile) {
+      // Di mobile: ketika panel nav dibuka, otomatis buka dropdown More.
+      // Ketika panel nav ditutup, ikut tutup dropdown.
+      setIsDropdownOpen(next);
+    }
   };
 
   const closeMenu = () => {

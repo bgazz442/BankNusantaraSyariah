@@ -112,20 +112,10 @@ const Home = () => {
                 </svg>
               </div>
               <h3 className="service-title" style={{
-                background: 'linear-gradient(90deg, #0000FF, #00AEEF, #FFD700, #000000, #00BFFF)',
-                backgroundSize: '200% 200%',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                color: 'transparent',
-                animation: 'gradientShift 10s ease infinite'
+                color: '#1D7ED6', // biru cerah tapi tidak terlalu menyala
               }}>Hijrah Finansial, Gaya Digital! Nabung, transfer, dan sedekah? Semua bisa dalam satu aplikasi. Modern, cepat, dan halal — karena syariah kini makin keren<br/>Transaksi Mudah, Aman, dan Penuh Berkah</h3>
               <p className="service-description" style={{
-                background: 'linear-gradient(90deg, #0000FF, #00AEEF, #FFD700, #000000, #00BFFF)',
-                backgroundSize: '200% 200%',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                color: 'transparent',
-                animation: 'gradientShift 10s ease infinite'
+                color: '#1D7ED6',
               }}>
 
               </p>
@@ -184,7 +174,7 @@ const Home = () => {
                   <div className="stat-label">Nasabah Aktif</div>
                 </div>
                 <div className="stat-item">
-                  <div className="stat-number">36</div>
+                  <div className="stat-number">37</div>
                   <div className="stat-label">Produk</div>
                 </div>
                 <div className="stat-item">

@@ -1,2 +1,142 @@
 /* Produk Bank Nusantara Syariah - Modern Fintech Style */
 /* Uses shared styles from Products.css */
+
+.nusa-featured-section {
+  padding: 4rem 1.5rem;
+}
+
+.nusa-section-subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--nusa-muted, #9ca3af);
+  max-width: 640px;
+}
+
+.nusa-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.nusa-featured-column {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+}
+
+.nusa-featured-category-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+  margin-bottom: 0.75rem;
+}
+
+.nusa-featured-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nusa-featured-item {
+  margin: 0;
+}
+
+.nusa-check-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: transparent;
+  border-radius: 0.9rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.nusa-check-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  border: 2px solid #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.nusa-check-icon::before {
+  content: '\2713';
+  font-size: 0.9rem;
+  color: #111827;
+  transform: translateY(0);
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.nusa-check-item:hover .nusa-check-icon,
+.nusa-check-item:focus-visible .nusa-check-icon,
+.nusa-check-item:active .nusa-check-icon {
+  border-color: #22c55e;
+}
+
+.nusa-check-item:hover .nusa-check-icon::before,
+.nusa-check-item:focus-visible .nusa-check-icon::before,
+.nusa-check-item:active .nusa-check-icon::before {
+  color: #22c55e;
+  transform: translateY(-1px);
+}
+
+.nusa-check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.nusa-check-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.nusa-check-desc {
+  font-size: 0.86rem;
+  color: #9ca3af;
+}
+
+.nusa-check-item:hover,
+.nusa-check-item:focus-visible {
+  background: rgba(15, 118, 110, 0.14);
+  border-color: rgba(45, 212, 191, 0.6);
+  box-shadow: 0 10px 26px rgba(6, 95, 70, 0.4);
+  transform: translateY(-1px);
+}
+
+.nusa-check-item:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px rgba(6, 95, 70, 0.35);
+}
+
+@media (max-width: 768px) {
+  .nusa-featured-section {
+    padding-inline: 1.25rem;
+  }
+
+  .nusa-featured-column {
+    padding: 1.25rem 1.35rem;
+  }
+}

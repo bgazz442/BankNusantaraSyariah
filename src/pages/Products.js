@@ -91,13 +91,16 @@ const Products = () => {
     // Filter by search query
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase().trim();
-      const queryWords = query.split(/\s+/).filter(word => word.length > 0);
+      const queryWords = query
+        .split(/\s+/)
+        .filter(word => word.length > 0);
       filtered = filtered.filter(p => {
         const productName = (p.title || p.name || '').toLowerCase();
-        const productDescription = (p.description || '').toLowerCase();
-        return queryWords.some(word =>
-          productName.includes(word) || productDescription.includes(word)
-        );
+        // Pecah nama produk menjadi kata-kata terpisah
+        const nameWords = productName.split(/\s+/).filter(Boolean);
+
+        // Semua kata di query harus muncul sebagai kata utuh di nama/title produk
+        return queryWords.every(word => nameWords.includes(word));
       });
     }
 
@@ -218,6 +221,19 @@ const Products = () => {
             <div className="nusa-products-header">
               <h2 className="nusa-products-title">Produk Perbankan BNS</h2>
               <p className="nusa-products-sub">Temukan berbagai produk perbankan syariah yang sesuai dengan kebutuhan Anda</p>
+              <div
+                style={{
+                  marginTop: '1.25rem',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.75rem'
+                }}
+              >
+                <Link to="/produk-bank-nusantara-syariah" className="nusa-cta">
+                  Produk Unggulan Kami
+                </Link>
+              </div>
             </div>
 
             {/* Filters */}

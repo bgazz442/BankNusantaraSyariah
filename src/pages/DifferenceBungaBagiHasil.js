@@ -79,6 +79,13 @@ const DifferenceBungaBagiHasil = () => {
                 <Link to="/difference-bank-syariah" className="nusa-cta" style={{textDecoration: 'none', display: 'inline-block', marginTop: '1rem'}}>
                   Kembali ke Perbedaan Bank Syariah
                 </Link>
+                <Link
+                  to="/produk-bank-nusantara-syariah"
+                  className="nusa-hero-secondary"
+                  style={{ textDecoration: 'none', display: 'inline-block', marginTop: '0.75rem' }}
+                >
+                  Lanjut ke Produk Bank Nusantara Syariah
+                </Link>
               </div>
             </div>
           </div>
